@@ -1,21 +1,29 @@
-import { useEffect, useState } from 'react'
-import { checkHealth } from './services/aiService'
+import { BrowserRouter, Routes, Route } from 'react-router'
+import Navbar from './components/Navbar'
+import Home from './pages/Home'
+import Dashboard from './pages/Dashboard'
+import Simplifier from './pages/Simplifier'
+import Translator from './pages/Translator'
+import DocumentQA from './pages/DocumentQA'
+import Summarizer from './pages/Summarizer'
+import WordExplainer from './pages/WordExplainer'
 
 function App() {
-  const [status, setStatus] = useState('Connecting...')
-
-  // Runs when the page loads
-  useEffect(() => {
-    checkHealth()
-      .then((data) => setStatus(data.result))
-      .catch(() => setStatus('Cannot reach the server. Is it running?'))
-  }, [])
-
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center gap-4 p-6 text-center">
-      <h1 className="text-4xl font-bold text-purple-700">LinguaLink</h1>
-      <p className="rounded-lg bg-purple-100 px-4 py-2 text-purple-900">{status}</p>
-    </main>
+    <BrowserRouter>
+      <div className="min-h-screen bg-purple-50 text-gray-800">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/simplify" element={<Simplifier />} />
+          <Route path="/translate" element={<Translator />} />
+          <Route path="/ask" element={<DocumentQA />} />
+          <Route path="/summarize" element={<Summarizer />} />
+          <Route path="/explain" element={<WordExplainer />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   )
 }
 
